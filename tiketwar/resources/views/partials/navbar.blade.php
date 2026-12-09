@@ -14,6 +14,10 @@
             </li>
 
             <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}" href="{{ route('laporan.index') }}">Laporan</a>
+            </li>
+
+            <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('promotor.*') ? 'active' : '' }}" href="{{ route('promotor.index') }}">Promotor</a>
             </li>
 
