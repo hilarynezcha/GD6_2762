@@ -28,11 +28,13 @@ Karena perintah fresh itu menghapus semua tabel dulu sebelum bikin dan ngisi ula
 
 ## Jawaban Latihan Debugging (Modul 7: Transaksi Pesanan)
 ### 1. Total dari form
-* **Kesalahan:** Nilai `total` diambil langsung dari input form (`$request->total`) melalui `<input type="hidden">`, bukan dihitung di sisi server.
-* **Kenapa berbahaya:** Pengguna bisa membuka DevTools (Inspect Element) di browser dan mengubah `value` pada input tersembunyi tersebut menjadi angka yang sangat kecil (misalnya `1`), lalu memesan banyak tiket sekaligus dengan harga total Rp1.
-* **Perbaikan:** Hapus input `total` dari form Blade, lalu hitung `total` sepenuhnya di controller (server) menggunakan harga asli konser dari database dikalikan jumlah tiket: `'total' => $terkunci->harga * $data['jumlah']`.
+* Kesalahan Nilai `total` diambil langsung dari input form (`$request->total`) melalui `<input type="hidden">`, bukan dihitung di sisi server.
+* Kenapa berbahaya Pengguna bisa membuka DevTools (Inspect Element) di browser dan mengubah `value` pada input tersembunyi tersebut menjadi angka yang sangat kecil (misalnya `1`), lalu memesan banyak tiket sekaligus dengan harga total Rp1.
+* Perbaikan Hapus input `total` dari form Blade, lalu hitung `total` sepenuhnya di controller (server) menggunakan harga asli konser dari database dikalikan jumlah tiket: `'total' => $terkunci->harga * $data['jumlah']`.
 
 ### 2. Pengecekan stok tanpa kunci
-* **Kesalahan:** Mengecek ketersediaan stok menggunakan `$konser->sisa` (data yang dibaca sebelum transaksi dimulai) tanpa mengunci baris tabel di database.
-* **Kenapa berbahaya:** Jika dua pembeli memesan tiket terakhir pada waktu yang hampir bersamaan (*race condition*), keduanya akan membaca nilai `sisa` lama yang sama-sama masih mencukupi, sehingga kedua pesanan berhasil disimpan dan terjadi *oversell* (tiket terjual melebihi stok).
-* **Perbaikan:** Baca ulang data konser di dalam `DB::transaction(...)` menggunakan `Konser::lockForUpdate()->findOrFail($konser->id)` sebelum mengecek dan mengurangi `sisa`, agar transaksi pembeli kedua menunggu hingga transaksi pertama selesai.
+* Kesalahan Mengecek ketersediaan stok menggunakan `$konser->sisa` (data yang dibaca sebelum transaksi dimulai) tanpa mengunci baris tabel di database.
+* Kenapa berbahaya: Jika dua pembeli memesan tiket terakhir pada waktu yang hampir bersamaan (*race condition*), keduanya akan membaca nilai `sisa` lama yang sama-sama masih mencukupi, sehingga kedua pesanan berhasil disimpan dan terjadi *oversell* (tiket terjual melebihi stok).
+* Perbaikan: Baca ulang data konser di dalam `DB::transaction(...)` menggunakan `Konser::lockForUpdate()->findOrFail($konser->id)` sebelum mengecek dan mengurangi `sisa`, agar transaksi pembeli kedua menunggu hingga transaksi pertama selesai.
+
+
