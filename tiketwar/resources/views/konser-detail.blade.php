@@ -22,6 +22,15 @@
         @else
             <button class="btn btn-secondary" disabled>Sold Out</button>
         @endif
+
+        @auth
+            <a href="{{ route('konser.edit', ['id' => $konser->id]) }}" class="btn btn-warning">Edit</a>
+            <form action="{{ route('konser.destroy', ['id' => $konser->id]) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus konser ini?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger">Hapus</button>
+            </form>
+        @endauth
     </div>
 </div>
 @endsection
