@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/konser/5/pesanan"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"nama_pemesan\": \"Rina Wijaya\",\r
+
+    \    \"email\": \"rina@mail.test\",\r
+
+    \    \"jumlah\": 2\r
+
+    }\r\n"
+order: 6000
