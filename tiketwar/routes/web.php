@@ -5,6 +5,7 @@ use App\Http\Controllers\PromotorController;
 use App\Models\Konser;   
 use App\Models\Promotor;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PesananController;
 
 Route::get('/', function () {
     return view('home');
@@ -36,3 +37,9 @@ Route::put('/promotor/{id}', [PromotorController::class, 'update'])->name('promo
 Route::delete('/promotor/{id}', [PromotorController::class, 'destroy'])->name('promotor.destroy');
 
 Route::view('/kontak', 'kontak')->name('kontak');
+
+Route::get('/konser/{konser}/pesan', [PesananController::class, 'create'])
+    ->whereNumber('konser')->name('pesanan.create');
+
+Route::post('/konser/{konser}/pesan', [PesananController::class, 'store'])
+    ->whereNumber('konser')->name('pesanan.store');
