@@ -178,3 +178,18 @@ PS C:\GD6_2762>
 <img width="1498" height="245" alt="10" src="https://github.com/user-attachments/assets/980eb4de-7081-4eca-a2e9-85abc5a94ef5" />
 
 
+## Jawaban Latihan Debugging Modul 9
+### Debugging 1: Kotak pencarian tidak bisa diketik
+- **Kesalahan:** Elemen `<input>` diberi atribut `value={kataKunci}` tanpa disertai event handler `onChange`.
+- **Penyebab:** Pada React, input yang memiliki prop `value` terikat pada state menjadi *controlled component*, sehingga isi kotak teks selalu dikunci mengikuti nilai state `kataKunci` (yang bernilai awal `''`) setiap kali komponen dirender. Tanpa `onChange`, ketikan pengguna tidak pernah memperbarui state sehingga tampilan kotak input tetap kosong dan Console memunculkan peringatan.
+- **Perbaikan:** Tambahkan handler `onChange={(e) => setKataKunci(e.target.value)}` pada elemen `<input>`.
+
+### Debugging 2: Alamat API tidak terbaca
+- **Kesalahan:** Nama variabel di dalam file `.env` ditulis `API_URL` tanpa awalan `VITE_`.
+- **Kenapa terjadi:** Vite hanya meneruskan variabel lingkungan yang namanya diawali `VITE_` ke kode browser (`import.meta.env`), sehingga `import.meta.env.VITE_API_URL` bernilai `undefined`. Akibatnya, `fetch` mengirim permintaan ke alamat relatif `http://localhost:5173/undefined/konser` pada server Vite. Karena Vite melayani aplikasi SPA, permintaan tersebut dibalas dengan status `200 OK` berisi halaman HTML `index.html`. Saat `response.json()` mencoba mengurai HTML sebagai JSON, hasilnya gagal menjadi `null`, sehingga pembacaan `body.data` memicu error `Cannot read properties of null`.
+- **Perbaikan:** Ubah nama variabel di `.env` (serta `.env.example`) menjadi `VITE_API_URL=http://127.0.0.1:8000/api`, lalu hentikan (`Ctrl + C`) dan jalankan ulang `npm run dev` agar Vite membaca perubahan `.env`.
+
+### Debugging 3: Permintaan tanpa henti
+- **Kesalahan:** Hook `useEffect` dipanggil tanpa argumen kedua (*dependency array* `[]`).
+- **Kenapa terjadi:** Tanpa larik dependensi di akhir, React menjalankan `useEffect` setiap kali komponen selesai digambar ulang (*re-render*). Saat komponen pertama kali tampil, `useEffect` memanggil `getDaftarKonser()` lalu menjalankan `setDaftar(data)`. Perubahan state melalui `setDaftar` memicu penggambaran ulang komponen, yang kemudian memicu `useEffect` untuk berjalan dan memanggil API lagi secara terus-menerus dalam lingkaran tak berujung (*infinite loop*).
+- **Perbaikan:** Tambahkan larik dependensi kosong `[]` sebagai argumen kedua pada `useEffect`
