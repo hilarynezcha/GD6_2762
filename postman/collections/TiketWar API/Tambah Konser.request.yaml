@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{base_url}}/konser"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"promotor_id\": 1,\r
+
+    \  \"nama\": \"Jay Park: Serenades & Body Rolls Tour\",\r
+
+    \  \"kota\": \"São Paulo\",\r
+
+    \  \"harga\": 6700000,\r
+
+    \  \"sisa\": 6,\r
+
+    \  \"tanggal\": \"2026-12-28\",\r
+
+    \  \"deskripsi\": \"Konser akhir tahun\"\r
+
+    }"
+order: 13000

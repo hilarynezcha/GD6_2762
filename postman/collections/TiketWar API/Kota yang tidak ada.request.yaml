@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}/konser?kota=Atlantis"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  kota: Atlantis
+order: 12000

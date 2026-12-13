@@ -177,4 +177,50 @@ PS C:\GD6_2762>
 ## Bukti Butir 10
 <img width="1498" height="245" alt="10" src="https://github.com/user-attachments/assets/980eb4de-7081-4eca-a2e9-85abc5a94ef5" />
 
+## Jawaban Unguided 
+1. Karena ($q->where('kota', $kota)) menggunakan PDO prepared statements dengan parameter binding. Nilai $kota dari pengguna engga pernah digabungkan langsung sebagai teks mentah ke dalam string query SQL, tapi dikirim terpisah sebagai parameter terikat sehingga karakter khusus SQL seperti tanda kutip (') atau perintah SQL di dalamnya hanya diperlakukan sebagai nilai string biasa
 
+**Bukti Uji Soal 1:**
+![](screenshots/unguided/1.png)
+![](screenshots/unguided/1(2).png)
+![](screenshots/unguided/1(3).png)
+
+2. 401 Unauthorized (Unauthenticated) berarti identitas klien tidak dikenali atau gagal autentikasi, misalnya saat request dikirim tanpa token, memakai token yang salah, atau memakai token yang sudah dicabut/kedaluwarsa. 403 Forbidden berarti token valid dan identitas klien dikenali oleh server, tetapi token tidak memiliki izin ability yang disyaratkan endpoint
+
+**Bukti Uji Soal 2:**
+![](screenshots/unguided/2.png)
+
+3. Token yang tidak pernah kedaluwarsa sangat berbahaya apabila bocor karena pihak yang tidak berwenang dapat terus memakainya untuk mengakses endpoint admin tanpa batas waktu selama token tersebut tidak dicabut secara manual. Dengan adanya batas kedaluwarsa 1 jam, jendela waktu penyalahgunaan token otomatis tertutup begitu masa berlakunya habis.
+
+**Bukti Uji Soal 3:**
+![](screenshots/unguided/3.png)
+
+4. Perintah `php artisan migrate:fresh --seed` akan menghapus seluruh tabel beserta data di database, lalu membuat ulang tabel dan menjalankan *seeder* dari awal. Karena *seeder* akun admin membaca nilai awal dari `ADMIN_PASSWORD` di `.env`, kata sandi admin akan kembali ter-reset ke nilai lama di `.env` sehingga login tidak lagi bisa memakai kata sandi baru tersebut.
+
+**Bukti Uji Soal 4:**
+![](screenshots/unguided/4.png)
+![](screenshots/unguided/4(2).png)
+![](screenshots/unguided/4(3).png)
+![](screenshots/unguided/4(4).png)
+
+5. Status `204 No Content` menandakan operasi penghapusan berhasil dijalankan dan sumber daya tersebut sudah tidak ada lagi di server, sehingga tidak ada data/body respons yang perlu dikirimkan kembali ke klien. Penggunaan `204` mengikuti standar REST API untuk aksi `DELETE` tanpa muatan balasan sekaligus menghemat ukuran respons jaringan dibanding `200 OK` yang biasanya menyertakan body JSON. Konser yang memiliki pesanan tidak boleh dihapus untuk menjaga integritas referensial data antara tabel `konsers` dan `pesanans`. Setiap transaksi di tabel `pesanans` bergantung pada `konser_id` sebagai rujukan acaranya; penghapusan konser secara paksa akan merusak riwayat transaksi pelanggan, mengacaukan data laporan keuangan, atau memicu galat foreign key constraint (`500 Internal Server Error`) di database. Oleh karena itu, server menolaknya secara terkendali dengan status `409 Conflict`.
+
+**Bukti Uji Soal 5:**
+![](screenshots/unguided/5.png)
+![](screenshots/unguided/5(2).png)
+![](screenshots/unguided/5(3).png)
+![](screenshots/unguided/5(4).png)
+![](screenshots/unguided/5(5).png)
+![](screenshots/unguided/5(6).png)
+
+6. Status pesanan dicek di dalam transaksi setelah `lockForUpdate()` untuk mencegah kondisi balapan apabila dua permintaan masuk secara bersamaan pada pesanan yang sama. Kunci baris (`FOR UPDATE`) membuat permintaan kedua menunggu hingga transaksi pertama selesai melakukan pembaruan status dan *commit*; saat permintaan kedua akhirnya membaca baris tersebut, statusnya sudah berubah sehingga langsung ditolak dengan `409` dan stok konser tidak pernah dikembalikan dua kali.
+
+**Bukti Uji Soal 6:**
+![](screenshots/unguided/6.png)
+![](screenshots/unguided/6(2).png)
+
+7. Menghitung agregasi langsung di database (`COUNT`, `SUM`, `GROUP BY`) jauh lebih efisien karena seluruh perhitungan dikerjakan oleh mesin basis data dan hanya hasil ringkasannya (beberapa baris angka) yang dikirim ke aplikasi. Jika seluruh baris pesanan dimuat ke PHP terlebih dahulu, aplikasi akan memboroskan memori RAM, waktu serialisasi objek Eloquent, dan lalu lintas jaringan antara database dan server PHP terutama ketika jumlah transaksi sudah ribuan atau jutaan baris.
+
+**Bukti Uji Soal 7:**
+![](screenshots/unguided/7.png)
+![](screenshots/unguided/7(2).png)

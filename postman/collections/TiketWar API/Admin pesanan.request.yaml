@@ -4,5 +4,7 @@ method: GET
 headers:
   Accept: application/json
 auth:
-  type: noauth
+  type: inherit
+  credentials:
+    id: 8cd6fa12-df73-41fa-a840-612e6d770c05
 order: 8000

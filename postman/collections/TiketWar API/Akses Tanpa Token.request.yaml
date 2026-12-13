@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/konser"
+method: POST
+auth:
+  type: noauth
+order: 17000
