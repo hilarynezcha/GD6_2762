@@ -159,3 +159,22 @@ Karena perintah fresh itu menghapus semua tabel dulu sebelum bikin dan ngisi ula
 PS C:\GD6_2762> git ls-files | Select-String -Pattern "^\.env$|^vendor/"
 PS C:\GD6_2762>
 ```
+## Bukti Butir 3
+<img width="1917" height="961" alt="3" src="https://github.com/user-attachments/assets/48974c97-93e3-444b-a567-f000efddbefe" />
+
+## Bukti Butir 5
+<img width="1613" height="85" alt="5" src="https://github.com/user-attachments/assets/08c58bf4-7f9f-491c-a17e-e35c06438c2f" />
+
+## Bukti Butir 7
+<img width="1917" height="971" alt="7" src="https://github.com/user-attachments/assets/f7156de0-66b8-4bdf-9e9f-4b1449012b33" />
+
+## Bukti Butir 8
+<img width="1920" height="1080" alt="8" src="https://github.com/user-attachments/assets/7ac523f5-2326-457c-a532-427230030f76" />
+
+## Bukti Butir 9
+<img width="1915" height="957" alt="9" src="https://github.com/user-attachments/assets/4bb0b69c-feff-435f-8887-7ab02f94d2c3" />
+
+## Bukti Butir 10
+<img width="1498" height="245" alt="10" src="https://github.com/user-attachments/assets/980eb4de-7081-4eca-a2e9-85abc5a94ef5" />
+
+
