@@ -198,3 +198,8 @@ PS C:\GD6_2762>
 - **Kesalahan:** Nama parameter dinamis pada definisi route di `App.jsx` ditulis `:konserId`, sedangkan komponen `DetailKonser.jsx` membaca `const { id } = useParams();`.
 - **Kenapa terjadi:** Hook `useParams()` mengembalikan objek yang nama propertinya mengikuti nama parameter setelah tanda titik dua pada `Route` (yaitu `{ konserId: "5" }`). Karena `DetailKonser.jsx` mengambil properti `id`, nilai `id` menjadi `undefined`. Akibatnya, `getKonser(id)` mengirim permintaan ke `GET /api/konser/undefined`, yang oleh Laravel dibalas dengan status `404 Not Found` sehingga layar selalu menampilkan `"Konser tidak ditemukan."`.
 - **Perbaikan:** Samakan nama parameter route pada `App.jsx` menjadi `:id`
+
+### Debugging 5: Semua isian dianggap kosong
+- **Kesalahan:** Baris header `Content-Type: 'application/json'` pada fungsi `request` di `src/services/api.js` dihapus.
+- **Kenapa terjadi:** Walaupun body permintaan sudah diubah menjadi string JSON dengan `JSON.stringify(data)`, tanpa header `Content-Type: application/json`, Laravel tidak mengenali bahwa isi permintaan tersebut berformat JSON sehingga tidak mengurai data di dalamnya. Akibatnya, Laravel menganggap seluruh input (`nama_pemesan`, `email`, dan `jumlah`) kosong (`null`) dan menolak permintaan dengan status validasi `422`.
+- **Perbaikan:** Kembalikan header `Content-Type: 'application/json'` ketika permintaan menyertakan `body`
