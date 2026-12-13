@@ -203,3 +203,11 @@ PS C:\GD6_2762>
 - **Kesalahan:** Baris header `Content-Type: 'application/json'` pada fungsi `request` di `src/services/api.js` dihapus.
 - **Kenapa terjadi:** Walaupun body permintaan sudah diubah menjadi string JSON dengan `JSON.stringify(data)`, tanpa header `Content-Type: application/json`, Laravel tidak mengenali bahwa isi permintaan tersebut berformat JSON sehingga tidak mengurai data di dalamnya. Akibatnya, Laravel menganggap seluruh input (`nama_pemesan`, `email`, dan `jumlah`) kosong (`null`) dan menolak permintaan dengan status validasi `422`.
 - **Perbaikan:** Kembalikan header `Content-Type: 'application/json'` ketika permintaan menyertakan `body`
+
+### Debugging 6: Server hidup, tetapi React tidak bisa terhubung
+- **Kesalahan:** Nilai `allowed_origins` di `tiketwar/config/cors.php` diisi `['http://localhost:3000']`, padahal server pengembangan React (Vite) berjalan pada port `5173` (`http://localhost:5173` dan `http://127.0.0.1:5173`).
+- **Kenapa terjadi:**
+  1. **Yang menolak adalah browser**, bukan server Laravel. Laravel tetap memproses permintaan dan mengirim respons dari database, tetapi menyertakan header `Access-Control-Allow-Origin: http://localhost:3000`. Karena tidak cocok dengan origin aplikasi React (`http://localhost:5173`), browser memblokir JavaScript agar tidak dapat membaca isi balasan tersebut (*blocked by CORS policy*).
+  2. **Postman tidak terpengaruh** karena kebijakan CORS hanya ditegakkan oleh web browser demi keamanan pengguna; Postman bukan browser sehingga tetap bisa membaca respons API secara langsung.
+  3. **React menampilkan pesan `"Tidak dapat terhubung ke server..."`** karena ketika browser memblokir respons akibat CORS, `fetch()` langsung melempar error jaringan sebelum kode sempat membaca status HTTP atau body JSON dari server, sehingga eksekusi masuk ke blok `catch` di `src/services/api.js` yang melempar `ApiError(0, 'Tidak dapat terhubung ke server. Periksa php artisan serve dan CORS.')`.
+- **Perbaikan:** Ubah `allowed_origins` di `tiketwar/config/cors.php` agar mengizinkan origin Vite:
