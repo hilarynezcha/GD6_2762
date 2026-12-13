@@ -2,9 +2,9 @@
 
 use App\Http\Controllers\Api\KonserController;
 use App\Http\Controllers\Api\PesananController;
+use App\Http\Controllers\Api\TokenController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\TokenController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -15,7 +15,7 @@ Route::get('/konser', [KonserController::class, 'index'])
 
 Route::get('/konser/{konser}', [KonserController::class, 'show'])
     ->whereNumber('konser')->name('api.konser.show');
-    
+
 Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store'])
     ->whereNumber('konser')->name('api.pesanan.store');
 
@@ -26,5 +26,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [TokenController::class, 'destroy'])
         ->name('api.logout');
     Route::get('/admin/pesanan', [PesananController::class, 'index'])
+        ->middleware('abilities:pesanan:baca')
         ->name('api.admin.pesanan.index');
 });
