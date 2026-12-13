@@ -27,6 +27,9 @@
         </ul>
         <ul class="navbar-nav ms-auto">
     @auth
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('akun.password') ? 'active' : '' }}" href="{{ route('akun.password') }}">Ganti Kata Sandi</a>
+        </li>
         <li class="nav-item d-flex align-items-center me-2">
             <span class="navbar-text">{{ auth()->user()->name }}</span>
         </li>

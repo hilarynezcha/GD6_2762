@@ -80,5 +80,10 @@ Route::middleware('auth')->group(function () {
         ->name('laporan.index');
     Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])
         ->name('laporan.pdf');
+
+    Route::get('/akun/password', [AuthController::class, 'showPassword'])
+        ->name('akun.password');
+    Route::put('/akun/password', [AuthController::class, 'updatePassword'])
+        ->name('akun.password.update');
 });
 
