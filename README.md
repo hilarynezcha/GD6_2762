@@ -193,3 +193,8 @@ PS C:\GD6_2762>
 - **Kesalahan:** Hook `useEffect` dipanggil tanpa argumen kedua (*dependency array* `[]`).
 - **Kenapa terjadi:** Tanpa larik dependensi di akhir, React menjalankan `useEffect` setiap kali komponen selesai digambar ulang (*re-render*). Saat komponen pertama kali tampil, `useEffect` memanggil `getDaftarKonser()` lalu menjalankan `setDaftar(data)`. Perubahan state melalui `setDaftar` memicu penggambaran ulang komponen, yang kemudian memicu `useEffect` untuk berjalan dan memanggil API lagi secara terus-menerus dalam lingkaran tak berujung (*infinite loop*).
 - **Perbaikan:** Tambahkan larik dependensi kosong `[]` sebagai argumen kedua pada `useEffect`
+
+### Debugging 4: Detail selalu "tidak ditemukan"
+- **Kesalahan:** Nama parameter dinamis pada definisi route di `App.jsx` ditulis `:konserId`, sedangkan komponen `DetailKonser.jsx` membaca `const { id } = useParams();`.
+- **Kenapa terjadi:** Hook `useParams()` mengembalikan objek yang nama propertinya mengikuti nama parameter setelah tanda titik dua pada `Route` (yaitu `{ konserId: "5" }`). Karena `DetailKonser.jsx` mengambil properti `id`, nilai `id` menjadi `undefined`. Akibatnya, `getKonser(id)` mengirim permintaan ke `GET /api/konser/undefined`, yang oleh Laravel dibalas dengan status `404 Not Found` sehingga layar selalu menampilkan `"Konser tidak ditemukan."`.
+- **Perbaikan:** Samakan nama parameter route pada `App.jsx` menjadi `:id`
