@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/konser/7"
+method: DELETE
+headers:
+  Accept: application/json
+order: 16000

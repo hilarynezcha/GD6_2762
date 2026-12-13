@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{base_url}}/konser"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"promotor_id\": 999,\r
+
+    \  \"nama\": \"Konser Tes Validasi\",\r
+
+    \  \"kota\": \"Bandung\",\r
+
+    \  \"harga\": 200000,\r
+
+    \  \"sisa\": 10,\r
+
+    \  \"tanggal\": \"2026-12-30\",\r
+
+    \  \"deskripsi\": \"Tes gagal\"\r
+
+    }\r\n"
+order: 18000

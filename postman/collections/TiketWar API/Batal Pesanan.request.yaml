@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/pesanan/8/batal"
+method: PATCH
+headers:
+  Accept: application/json
+order: 20000

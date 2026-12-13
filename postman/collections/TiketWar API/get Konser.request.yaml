@@ -1,5 +1,4 @@
 $kind: http-request
-name: Ping API
 url: "{{base_url}}/konser"
 method: GET
 headers:
